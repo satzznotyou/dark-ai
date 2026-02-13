@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Register - Mini GPT</title>
+<style>
+body { font-family: Arial; background:#0f172a; color:white; display:flex; justify-content:center; align-items:center; height:100vh; }
+form { display:flex; flex-direction:column; gap:10px; }
+input { padding:10px; border:none; border-radius:6px; background:#1f2937; color:white; }
+button { padding:10px; border:none; border-radius:6px; background:#2563eb; color:white; cursor:pointer; }
+button:hover { background:#1d4ed8; }
+a { color:#60a5fa; cursor:pointer; text-decoration:underline; }
+</style>
+</head>
+<body>
+<form>
+  <h2>Register</h2>
+  <input id="regUsername" placeholder="Username">
+  <input id="regPassword" type="password" placeholder="Password">
+  <button type="button" onclick="register()">Register</button>
+  <p>Sudah punya akun? <a href="login.html">Login</a></p>
+</form>
+
+<script>
+function register() {
+  const user = document.getElementById("regUsername").value.trim();
+  const pass = document.getElementById("regPassword").value.trim();
+  if(!user || !pass) { alert("Isi semua field"); return; }
+  const users = JSON.parse(localStorage.getItem("users")) || {};
+  if(users[user]) { alert("User sudah ada"); return; }
+  users[user] = { password: pass, chats: [] };
+  localStorage.setItem("users", JSON.stringify(users));
+  alert("Register sukses, silakan login");
+  window.location.href = "login.html";
+}
+</script>
+</body>
+</html>
